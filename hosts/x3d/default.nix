@@ -13,7 +13,7 @@
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.nvidia = {
     modesetting.enable = true;
-    powerManagement.enable = false;
+    powerManagement.enable = true;
     powerManagement.finegrained = false;
     open = true;
     nvidiaSettings = true;
@@ -22,6 +22,11 @@
 
   # realtek driver
   boot.kernelPackages = pkgs.linuxPackages_6_12;
+
+  # Disable USB autosuspend: desktop has no battery to save, and autosuspend
+  # puts idle input devices (e.g. NuPhy Air75 V2) to sleep after ~2s, dropping
+  # the first keystroke on wakeup.
+  boot.kernelParams = [ "usbcore.autosuspend=-1" ];
 
   # windows dual-boot
   time.hardwareClockInLocalTime = true;
@@ -67,6 +72,7 @@
     };
     services = {
       docker.enable = true;
+      libvirtd.enable = true;
     };
   };
 
@@ -74,6 +80,7 @@
   my.home = { ... }: {
     home.packages = with pkgs; [
       xclip
+      claude-code # via overlay
     ];
 
     my = {
