@@ -4,6 +4,30 @@ with mylib;
 with inputs.home-manager.lib.hm.gvariant;
 let
   cfg = config.my.desktop.gnome;
+  # Pop-dark palette (taken from the removed pop-gtk-theme), applied over adw-gtk3/libadwaita
+  popColors = ''
+    @define-color accent_color #48b9c7;
+    @define-color accent_bg_color #48b9c7;
+    @define-color accent_fg_color #000000;
+    @define-color window_bg_color #303030;
+    @define-color window_fg_color #cccccc;
+    @define-color view_bg_color #272727;
+    @define-color view_fg_color #cccccc;
+    @define-color headerbar_bg_color #292929;
+    @define-color headerbar_fg_color #cccccc;
+    @define-color headerbar_backdrop_color #303030;
+    @define-color sidebar_bg_color #2c2c2c;
+    @define-color sidebar_fg_color #cccccc;
+    @define-color card_bg_color #3a3a3a;
+    @define-color card_fg_color #cccccc;
+    @define-color popover_bg_color #2c2c2c;
+    @define-color popover_fg_color #cccccc;
+    @define-color dialog_bg_color #303030;
+    @define-color dialog_fg_color #cccccc;
+    @define-color warning_color #ffad00;
+    @define-color success_color #82bf8c;
+    @define-color error_color #e56a54;
+  '';
 in
 {
   options.my.desktop.gnome = with types; {
@@ -22,7 +46,6 @@ in
     ];
 
     environment.gnome.excludePackages = (with pkgs; [
-      gnome-photos
       gnome-tour
       cheese # webcam tool
       gnome-music
@@ -196,12 +219,15 @@ in
           name = "Adwaita";
           package = pkgs.adwaita-icon-theme;
         };
+        # adw-gtk3 makes GTK3 apps match GTK4/libadwaita styling
         theme = {
-          name = "Pop";
-          package = pkgs.pop-gtk-theme;
+          name = "adw-gtk3-dark";
+          package = pkgs.adw-gtk3;
         };
-        # 26.05 changed the default to null; keep applying the gtk3 theme to gtk4
-        gtk4.theme = config.gtk.theme;
+        gtk3.extraCss = popColors;
+        # adw-gtk3 is a GTK3 theme; libadwaita styles GTK4 itself, so only the CSS applies there
+        gtk4.theme = null;
+        gtk4.extraCss = popColors;
       };
       # qt = {
       #   enable = true;

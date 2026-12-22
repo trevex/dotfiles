@@ -45,7 +45,7 @@ in
         size = 10000000;
       };
       shellAliases = {
-        ls = if stdenv.isLinux then "ls --color" else "ls -G";
+        ls = if stdenv.hostPlatform.isLinux then "ls --color" else "ls -G";
         cddev = "cd ~/Development";
         watch = "watch ";
         vim = "nvim";

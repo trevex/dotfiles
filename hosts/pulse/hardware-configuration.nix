@@ -18,7 +18,6 @@
   boot.initrd.kernelModules = [ "dm-snapshot" "amdgpu" ];
   boot.initrd.luks.devices."cryptroot" = {
     device = "/dev/disk/by-uuid/b1c5179c-f1fc-4930-87d6-b43f2bfc3545";
-    preLVM = true;
     allowDiscards = true;
   };
   boot.kernelParams = [

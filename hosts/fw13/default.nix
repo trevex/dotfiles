@@ -1,6 +1,7 @@
 {
   pkgs,
   basePkgs,
+  inputs,
   config,
   lib,
   ...
@@ -8,13 +9,20 @@
 {
   imports = [
     ./hardware-configuration.nix
+    # 26.05's module lacks the `ui` options; use unstable's (see below)
+    "${inputs.nixpkgs-unstable}/nixos/modules/programs/gpu-screen-recorder.nix"
   ];
+  disabledModules = [ "programs/gpu-screen-recorder.nix" ];
 
   boot.kernelPackages = pkgs.unstable.linuxPackages_latest;
   boot.kernelParams = [
     "amdgpu.sg_display=0"
     "amdgpu.dcdebugmask=0x10" # mitigate DMCUB fault → CRTC flip_done timeout on Ryzen APU
   ];
+  boot.tmp = {
+    useTmpfs = false;
+    cleanOnBoot = true;
+  };
 
   # Pull the newer AMD Phoenix MES blobs from unstable's linux-firmware, fw13
   # only. Targets amdgpu MES scheduler hangs (ring comp/gfx timeouts → MODE2 GPU
@@ -87,8 +95,21 @@
     proton-vpn
     netbird-ui
     openconnect
+    losslesscut
   ];
   networking.networkmanager.plugins = [ pkgs.networkmanager-openconnect ];
+
+  # The overlay UI (and its packages) only exist in unstable for now, so take
+  # all three from there to keep gsr and the UI wrapper in sync.
+  programs.gpu-screen-recorder = {
+    enable = true;
+    package = pkgs.unstable.gpu-screen-recorder;
+    ui = {
+      enable = true; # Enables the overlay UI
+      package = pkgs.unstable.gpu-screen-recorder-ui;
+      notifPackage = pkgs.unstable.gpu-screen-recorder-notification;
+    };
+  };
 
   # Configure nix-flatpak
   services.flatpak = {
@@ -118,7 +139,7 @@
       unstable.kubefwd
       nixfmt # TODO: relevant everywhere?
       inkscape
-      unstable.teamspeak6-client
+      # unstable.teamspeak6-client
       unstable.element-desktop
       unstable.gh
       unstable.glab

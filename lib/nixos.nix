@@ -57,7 +57,7 @@ let
     networking.networkmanager.enable = mkDefault true;
 
     # Keep the journal from growing without bound
-    services.journald.extraConfig = "SystemMaxUse=1G";
+    services.journald.settings.Journal.SystemMaxUse = "1G";
 
     # Use the latest kernel
     boot = {

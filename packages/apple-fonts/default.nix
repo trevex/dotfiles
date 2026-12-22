@@ -3,14 +3,16 @@ stdenv.mkDerivation rec {
   pname = "apple-fonts";
   version = "1";
 
+  # for n in SF-Pro SF-Compact SF-Mono NY; do echo -n "$n: "; nix store prefetch-file --json "https://devimages-cdn.apple.com/design/resources/download/$n.dmg" | jq -r .hash; done
+
   pro = fetchurl {
     url = "https://devimages-cdn.apple.com/design/resources/download/SF-Pro.dmg";
-    sha256 = "sha256-CtitFyghLPSBIGyYseX4r+bo2XPhTRw30SXW5Uma1u0=";
+    sha256 = "sha256-W5FliCV8KIw7PISpE96NUmipbppqCYofjZFgQodGBcY=";
   };
 
   compact = fetchurl {
     url = "https://devimages-cdn.apple.com/design/resources/download/SF-Compact.dmg";
-    sha256 = "sha256-vdUBRbrITmSDsmYSctPF5bSn6Yf8F9LK6kDxsVIXr3A=";
+    sha256 = "sha256-R2AE8EJpRIDKRlar5JNrJ1mOPVhCYViiCWGSeiIRutI=";
   };
 
   mono = fetchurl {

@@ -44,7 +44,6 @@
 
   boot.initrd.luks.devices."cryptroot" = {
     device = "/dev/disk/by-uuid/74e687db-f7b0-4e1b-b2fd-58270720ef5b";
-    preLVM = true;
   };
 
   fileSystems."/" =

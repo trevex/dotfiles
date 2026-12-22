@@ -16,7 +16,6 @@
 
   boot.initrd.luks.devices."cryptroot" = {
     device = "/dev/disk/by-uuid/d5c36bdd-0943-46c3-b626-31eec03dcb15";
-    preLVM = true;
     allowDiscards = true;
   };
 
